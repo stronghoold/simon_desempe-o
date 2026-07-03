@@ -1,0 +1,434 @@
+/* =============================================================================
+   🎨 ESTILOS CSS - CASAESTUDIO (ESTILO VISUAL: CLAYMORFISMO)
+   Define la paleta de colores, sombras internas/externas de efecto 3D (arcilla),
+   la cuadrícula responsiva del diseño y los efectos de animación de hover.
+   ============================================================================= */
+
+/* ── RESET DE ESTILOS GENERALES ── */
+/* Reinicia márgenes y rellenos por defecto para garantizar consistencia entre navegadores.
+   Utiliza box-sizing border-box para que los bordes y rellenos formen parte del ancho/alto total. */
+*, *::before, *::after { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+}
+
+/* ── TOKENS DE DISEÑO Y VARIABLES GLOBALES ── */
+/* Almacena todos los colores de la paleta y radios de esquinas en variables CSS reutilizables. */
+:root {
+  --bg:      #ede0ff; /* Color de fondo pastel lila del sitio */
+  --white:   #white;   /* Fondo blanco puro para las tarjetas y paneles */
+  --purple:  #8b5cf6; /* Púrpura principal para marcas, títulos e interacciones */
+  --blue:    #3b82f6; /* Azul para burbujas informativas de materias */
+  --green:   #22c55e; /* Verde para indicar tareas completadas o botones de guardado */
+  --yellow:  #f59e0b; /* Amarillo para acentos o alertas */
+  --pink:    #ec4899; /* Rosa para detalles y degradados */
+  --red:     #ef4444; /* Rojo para estados de error o borrado */
+  --text:    #374151; /* Color principal de texto (Gris oscuro para legibilidad) */
+  --text2:   #6b7280; /* Color secundario para descripciones cortas (Gris medio) */
+  --radius:  26px;    /* Bordes extremadamente redondeados para el estilo claymorfismo */
+}
+
+/* ── EFECTO DE CLAYMORFISMO (CLAY SHADOW) ── */
+/* Aplica sombras múltiples (externas e internas) que generan una apariencia de volumen 3D 
+   tipo plástico inflado o arcilla táctil. */
+.clay {
+  box-shadow:
+    6px 6px 0px rgba(0,0,0,.15),                  /* Sombra dura externa inferior-derecha */
+    0 8px 24px rgba(139,92,246,.22),              /* Resplandor externo suave púrpura */
+    inset 0 1px 0 rgba(255,255,255,.7);           /* Sombra interna superior para simular relieve de luz */
+}
+
+/* ── ESTILOS DEL CUERPO (BODY) ── */
+/* Define el color de fondo base de la ventana, la tipografía global y el tamaño mínimo. */
+body {
+  background: var(--bg);
+  font-family: 'Nunito', sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── ENCABEZADO Y BARRA DE ESTADÍSTICAS (HEADER) ── */
+/* Estilos de la franja superior que contiene el logotipo de CasaEstudio y estadísticas rápidas. */
+.app-header {
+  background: #ffffff;
+  box-shadow: 6px 6px 0px rgba(0,0,0,.12), 0 4px 20px rgba(139,92,246,.2);
+  border-radius: 0 0 var(--radius) var(--radius); /* Esquinas redondeadas solo en la base inferior */
+  margin-bottom: 32px;
+}
+
+/* Contenedor interno alineado al centro con ancho máximo */
+.header-inner {
+  max-width: 1100px; 
+  margin: 0 auto;
+  padding: 18px 24px;
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between; 
+  flex-wrap: wrap; 
+  gap: 12px;
+}
+
+/* Logotipo principal con efecto de relieve de texto */
+.logo {
+  font-size: 28px; 
+  font-weight: 900; 
+  color: var(--purple);
+  text-shadow: 2px 2px 0 rgba(139,92,246,.2);
+}
+
+/* Contenedor de burbujas informativas */
+.header-stats { 
+  display: flex; 
+  gap: 10px; 
+  flex-wrap: wrap; 
+}
+
+/* Burbujas redondeadas individuales de estadísticas */
+.stat-bubble {
+  padding: 8px 16px; 
+  border-radius: 50px;
+  font-size: 14px; 
+  font-weight: 700; 
+  color: white;
+  box-shadow: 3px 3px 0 rgba(0,0,0,.15);
+}
+
+/* Modificadores de color para burbujas */
+.stat-bubble.blue   { background: var(--blue); }
+.stat-bubble.green  { background: var(--green); }
+.stat-bubble.purple { background: var(--purple); }
+
+/* ── ESTRUCTURA Y GRID DE LA PÁGINA (LAYOUT) ── */
+/* Distribuye el espacio principal en una cuadrícula con 2 columnas (Materias y Actividades). */
+.main-container {
+  max-width: 1100px; 
+  margin: 0 auto;
+  padding: 0 24px 48px;
+  display: grid;
+  grid-template-columns: 280px 1fr; /* Columna izquierda estrecha, columna derecha flexible */
+  grid-template-rows: auto auto;
+  gap: 24px;
+}
+
+/* Título de sección común con peso extra para legibilidad */
+.section-title {
+  font-size: 20px; 
+  font-weight: 800; 
+  color: var(--purple);
+  margin-bottom: 16px;
+}
+
+/* ── SECCIÓN DE MATERIAS (PANEL IZQUIERDO) ── */
+/* Posicionamiento y estilos de la lista de asignaturas escolares. */
+.materias-section { 
+  grid-column: 1; 
+  grid-row: 1; 
+}
+
+.materias-grid { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 12px; 
+}
+
+/* Tarjeta individual de materia con animación suave al pasar el cursor (hover) */
+.materia-card {
+  background: #ffffff;
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  cursor: pointer;
+  box-shadow: 5px 5px 0 rgba(0,0,0,.13), 0 4px 16px rgba(139,92,246,.18);
+  transition: transform .15s, box-shadow .15s;
+  border: 3px solid transparent; /* Reservado para el borde de selección */
+  display: flex; 
+  align-items: center; 
+  gap: 12px;
+}
+
+/* Efecto de elevación interactiva al hacer hover */
+.materia-card:hover { 
+  transform: translateY(-3px); 
+  box-shadow: 7px 8px 0 rgba(0,0,0,.13), 0 8px 20px rgba(139,92,246,.2); 
+}
+
+/* Resalta la materia actualmente activa en la aplicación */
+.materia-card.active { 
+  border-color: var(--purple); 
+}
+
+.materia-icon { 
+  font-size: 30px; 
+}
+
+.materia-info { 
+  flex: 1; 
+}
+
+.materia-nombre { 
+  font-weight: 800; 
+  font-size: 15px; 
+}
+
+.materia-count { 
+  font-size: 12px; 
+  color: var(--text2); 
+  font-weight: 600; 
+  margin-top: 2px; 
+}
+
+/* ── SECCIÓN DE ACTIVIDADES (PANEL CENTRAL DERECHO) ── */
+/* Contiene el listado de tareas pendientes y el formulario de agregación. */
+.actividades-section { 
+  grid-column: 2; 
+  grid-row: 1 / 3; /* Se extiende verticalmente cubriendo ambas filas */
+}
+
+/* Encabezado con título de la materia y botón de añadir */
+.actividades-header { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  margin-bottom: 16px; 
+}
+
+/* Botón interactivo redondeado estilo Claymorfismo */
+.btn-add {
+  background: var(--purple); 
+  color: white;
+  border: none; 
+  padding: 10px 22px; 
+  border-radius: 50px;
+  font-family: 'Nunito', sans-serif; 
+  font-size: 14px; 
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 rgba(0,0,0,.15);
+  transition: transform .15s;
+}
+
+.btn-add:hover { 
+  transform: translateY(-2px); 
+}
+
+/* Tarjeta del Formulario de ingreso de datos */
+.form-card {
+  background: #ffffff;
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: 5px 5px 0 rgba(0,0,0,.12), 0 4px 16px rgba(139,92,246,.18);
+  margin-bottom: 16px;
+  display: flex; 
+  flex-direction: column; 
+  gap: 12px;
+}
+
+/* Inputs de texto con borde claro y foco estilizado en lila */
+.clay-input {
+  border: 3px solid #e5d8ff; 
+  border-radius: 14px;
+  padding: 10px 16px;
+  font-family: 'Nunito', sans-serif; 
+  font-size: 14px; 
+  font-weight: 600; 
+  color: var(--text);
+  outline: none; 
+  transition: border-color .2s;
+}
+
+.clay-input:focus { 
+  border-color: var(--purple); 
+}
+
+.form-actions { 
+  display: flex; 
+  gap: 10px; 
+}
+
+/* Botones dentro del formulario */
+.btn-save {
+  background: var(--green); 
+  color: white;
+  border: none; 
+  padding: 8px 20px; 
+  border-radius: 50px;
+  font-family: 'Nunito', sans-serif; 
+  font-size: 14px; 
+  font-weight: 700;
+  cursor: pointer; 
+  box-shadow: 3px 3px 0 rgba(0,0,0,.12);
+}
+
+.btn-cancel {
+  background: #f3f4f6; 
+  color: var(--text2);
+  border: none; 
+  padding: 8px 20px; 
+  border-radius: 50px;
+  font-family: 'Nunito', sans-serif; 
+  font-size: 14px; 
+  font-weight: 700; 
+  cursor: pointer;
+}
+
+/* Contenedor del listado de actividades */
+.actividades-list { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 12px; 
+}
+
+/* Mensaje informativo cuando no se ha seleccionado materia o está vacía */
+.empty-msg { 
+  color: var(--text2); 
+  font-size: 15px; 
+  padding: 32px; 
+  text-align: center; 
+}
+
+/* Tarjeta individual de actividad */
+.actividad-card {
+  background: #ffffff;
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  box-shadow: 5px 5px 0 rgba(0,0,0,.12), 0 4px 16px rgba(139,92,246,.15);
+  display: flex; 
+  align-items: center; 
+  gap: 14px;
+  transition: transform .15s;
+}
+
+.actividad-card:hover { 
+  transform: translateX(4px); /* Desplazamiento sutil hacia la derecha en hover */
+}
+
+/* Estilo para cuando una actividad ha sido completada (opacidad baja y tachado) */
+.actividad-card.done { 
+  opacity: .65; 
+}
+
+.actividad-card.done .act-titulo { 
+  text-decoration: line-through; 
+}
+
+/* Botón circular de Check para completar tareas */
+.act-check {
+  width: 28px; 
+  height: 28px; 
+  border-radius: 50%;
+  border: 3px solid var(--purple);
+  cursor: pointer; 
+  flex-shrink: 0;
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  font-size: 14px; 
+  background: transparent;
+  transition: background .2s, border-color .2s;
+}
+
+/* Estilo de Check seleccionado (cambia a fondo verde y muestra el check mark) */
+.act-check.checked { 
+  background: var(--green); 
+  border-color: var(--green); 
+  color: white; 
+}
+
+.act-body { 
+  flex: 1; 
+}
+
+.act-titulo { 
+  font-weight: 800; 
+  font-size: 15px; 
+  margin-bottom: 2px; 
+}
+
+.act-desc { 
+  font-size: 12px; 
+  color: var(--text2); 
+}
+
+.act-min { 
+  font-size: 13px; 
+  font-weight: 700; 
+  color: var(--purple); 
+  white-space: nowrap; 
+}
+
+/* ── SECCIÓN DE RESUMEN DIARIO ── */
+/* Muestra métricas avanzadas y el porcentaje de completado de todas las materias. */
+.resumen-section { 
+  grid-column: 1; 
+  grid-row: 2; 
+}
+
+.resumen-card {
+  background: #ffffff;
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: 5px 5px 0 rgba(0,0,0,.12), 0 4px 16px rgba(139,92,246,.18);
+}
+
+/* Fila de desglose de estadística con borde punteado de separación */
+.resumen-row {
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center;
+  padding: 10px 0; 
+  border-bottom: 2px dashed #f0e9ff; 
+  font-size: 14px;
+}
+
+.resumen-row:last-of-type { 
+  border-bottom: none; 
+}
+
+.resumen-row strong { 
+  font-weight: 800; 
+  color: var(--purple); 
+}
+
+/* Envoltura contenedora de la barra de progreso */
+.progress-bar-wrap {
+  height: 14px; 
+  background: #f0e9ff; 
+  border-radius: 50px;
+  margin-top: 14px; 
+  overflow: hidden;
+}
+
+/* Elemento de relleno que escala linealmente y muestra degradado púrpura a rosa */
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--purple), var(--pink));
+  border-radius: 50px; 
+  transition: width .4s ease;
+}
+
+/* ── DISEÑO RESPONSIVO (MEDIA QUERIES) ── */
+/* Reorganiza el diseño de cuadrícula a una sola columna para dispositivos móviles (ancho < 768px). */
+@media (max-width: 768px) {
+  .main-container { 
+    grid-template-columns: 1fr; 
+  }
+  .actividades-section, .resumen-section { 
+    grid-column: 1; 
+    grid-row: auto; 
+  }
+}
+
+/* ── BARRAS DE DESPLAZAMIENTO PERSONALIZADAS (SCROLLBAR) ── */
+/* Estilos modernos para hacer que la barra de desplazamiento del navegador coincida con la paleta lila. */
+::-webkit-scrollbar { 
+  width: 6px; 
+}
+
+::-webkit-scrollbar-track { 
+  background: var(--bg); 
+}
+
+::-webkit-scrollbar-thumb { 
+  background: rgba(139,92,246,.3); 
+  border-radius: 3px; 
+}

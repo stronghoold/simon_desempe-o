@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- SECCIÓN DE CONFIGURACIÓN Y METADATOS (HEAD) -->
+  <!-- Define la codificación, viewport responsivo, tipografías Nunito y en enlace al archivo CSS principal -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CasaEstudio — Planeador de Educación en Casa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles-homeschool.css">
+</head>
+<body>
+
+  <!-- CABECERA PRINCIPAL (HEADER) -->
+  <!-- Muestra el logo de la aplicación y burbujas superiores con métricas resumidas en tiempo real -->
+  <header class="app-header">
+    <div class="header-inner">
+      <!-- Logo del planeador -->
+      <div class="logo">&#127968; CasaEstudio</div>
+      <!-- Panel de indicadores rápidos de estudio hoy -->
+      <div class="header-stats">
+        <!-- Burbuja con el total de materias cargadas -->
+        <div class="stat-bubble blue">&#128218; Materias: <strong id="totalMaterias">0</strong></div>
+        <!-- Burbuja con las actividades completadas hoy -->
+        <div class="stat-bubble green">&#9989; Completadas: <strong id="actividadesHoy">0</strong></div>
+        <!-- Burbuja con el total acumulado de minutos de estudio hoy -->
+        <div class="stat-bubble purple">&#9201; Min hoy: <strong id="totalMinDisplay">0</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL DE LA APLICACIÓN (MAIN) -->
+  <!-- Distribuye las tres secciones clave en una cuadrícula responsiva (Materias, Actividades y Resumen) -->
+  <main class="main-container">
+
+    <!-- SECCIÓN 1: PANEL IZQUIERDO - LISTADO DE MATERIAS -->
+    <!-- Contenedor donde JavaScript insertará las materias (Matemáticas, Ciencias, etc.) -->
+    <section class="materias-section">
+      <h2 class="section-title">Mis Materias</h2>
+      <!-- Grid dinámico para las tarjetas de materia -->
+      <div class="materias-grid" id="materiasGrid"></div>
+    </section>
+
+    <!-- SECCIÓN 2: PANEL CENTRAL - DETALLE DE ACTIVIDADES Y CREACIÓN -->
+    <!-- Muestra las actividades correspondientes a la materia seleccionada y permite agregar nuevas -->
+    <section class="actividades-section">
+      <div class="actividades-header">
+        <!-- Título que cambia al nombre de la materia seleccionada -->
+        <h2 class="section-title" id="actividadesLabel">Selecciona una materia</h2>
+        <!-- Botón para desplegar el formulario de creación de tareas -->
+        <button class="btn-add" onclick="mostrarFormActividad()">+ Nueva Actividad</button>
+      </div>
+
+      <!-- FORMULARIO PARA CREACIÓN DE NUEVA ACTIVIDAD -->
+      <!-- Oculto por defecto (display:none), se muestra al hacer clic en '+ Nueva Actividad' -->
+      <div class="form-card" id="formActividad" style="display:none">
+        <!-- Input para el nombre de la tarea -->
+        <input type="text"   id="inputTitulo"  placeholder="Título de la actividad" class="clay-input" />
+        <!-- Input para la duración estimada en minutos -->
+        <input type="number" id="inputMinutos" placeholder="Duración (minutos)"     class="clay-input" />
+        <!-- Input para una pequeña explicación descriptiva de la tarea -->
+        <input type="text"   id="inputDesc"    placeholder="Descripción breve"       class="clay-input" />
+        <!-- Botones de acción del formulario -->
+        <div class="form-actions">
+          <button class="btn-save"   onclick="guardarActividad()">Guardar</button>
+          <button class="btn-cancel" onclick="cancelarForm()">Cancelar</button>
+        </div>
+      </div>
+
+      <!-- CONTENEDOR DINÁMICO DE ACTIVIDADES -->
+      <!-- Muestra la lista de tarjetas de actividades generadas por JavaScript o mensaje de inicio -->
+      <div id="actividadesList" class="actividades-list">
+        <p class="empty-msg">&#128070; Elige una materia para ver sus actividades.</p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: PANEL IZQUIERDO INFERIOR - RESUMEN DEL DÍA -->
+    <!-- Presenta estadísticas globales de desempeño y porcentaje de completado de todas las materias -->
+    <section class="resumen-section">
+      <h2 class="section-title">Resumen del Día</h2>
+      <div class="resumen-card">
+        <!-- Suma total de minutos estudiados -->
+        <div class="resumen-row"><span>Total de minutos:</span><strong id="r-minutos">0</strong></div>
+        <!-- Promedio de duración por cada actividad -->
+        <div class="resumen-row"><span>Promedio por actividad:</span><strong id="r-promedio">—</strong></div>
+        <!-- Indicador fraccionario de tareas completadas del total (ej. 3 / 8) -->
+        <div class="resumen-row"><span>Actividades completadas:</span><strong id="r-completadas">0 / 0</strong></div>
+        <!-- Barra de progreso visual (gráfico de barra) -->
+        <div class="progress-bar-wrap">
+          <!-- Relleno de la barra de progreso que se ajusta porcentualmente en CSS -->
+          <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CONTROLADOR PRINCIPAL DE LA APLICACIÓN -->
+  <!-- Carga del script que gestiona los datos, eventos y las actualizaciones de la interfaz -->
+  <script src="js/control-homeschool.js"></script>
+</body>
+</html>
